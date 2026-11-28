@@ -2,6 +2,8 @@ package net.hasagj.backend.models;
 
 import jakarta.persistence.*;
 import net.hasagj.backend.util.Coordinates;
+import net.hasagj.backend.util.Dimensions;
+import net.hasagj.backend.util.ElementType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,9 +20,12 @@ public class Group extends Element {
 
     protected Group() {}
 
-    public Group(String name, String description, Collection collection, Shelf shelf, Coordinates coordinates) {
-        super(name, description, collection, shelf, coordinates);
+    public Group(String name, String description, Collection collection, Shelf shelf, Coordinates coordinates, Dimensions dimensions) {
+        super(name, description, collection, shelf, coordinates, dimensions);
     }
+
+    @Override
+    public ElementType getType() { return ElementType.GROUP; }
 
     public Photo getPhoto() { return this.photo; }
     public void setPhoto(Photo photo) {

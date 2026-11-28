@@ -2,6 +2,8 @@ package net.hasagj.backend.models;
 
 import jakarta.persistence.*;
 import net.hasagj.backend.util.Coordinates;
+import net.hasagj.backend.util.Dimensions;
+import net.hasagj.backend.util.ElementType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,9 +21,12 @@ public class Card extends Element {
 
     protected Card() {}
 
-    public Card(String name, String description, Collection collection, Shelf shelf, Coordinates coordinates) {
-        super(name, description, collection, shelf, coordinates);
+    public Card(String name, String description, Collection collection, Shelf shelf, Coordinates coordinates, Dimensions dimensions) {
+        super(name, description, collection, shelf, coordinates, dimensions);
     }
+
+    @Override
+    public ElementType getType() { return ElementType.CARD; }
 
     public List<Photo> getPhotos() { return new ArrayList<>(this.photos); }
 

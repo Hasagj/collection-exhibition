@@ -19,14 +19,6 @@ public class ElementService {
     }
 
     public List<ElementResponse> getAll(Long collectionId) {
-        return repository.findAllByCollectionId(collectionId).stream().map(element ->
-                new ElementResponse(
-                        element.getId(),
-                        element.getName(),
-                        element.getDescription(),
-                        element instanceof HibernateProxy proxy ?
-                                proxy.getHibernateLazyInitializer().getPersistentClass().getSimpleName()
-                                : element.getClass().getSimpleName(),
-                        collectionId)).toList();
+        return repository.findAllByCollectionId(collectionId).stream().map(ElementResponse::from).toList();
     }
 }

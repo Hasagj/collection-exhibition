@@ -1,26 +1,32 @@
 package net.hasagj.backend.dto;
 
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.Size;
 import net.hasagj.backend.models.Note;
 import net.hasagj.backend.util.Coordinates;
+import net.hasagj.backend.util.Dimensions;
+import net.hasagj.backend.util.ElementType;
 import org.jspecify.annotations.Nullable;
 
 public sealed interface NoteDto {
     record CreateRequest(
             @Nullable @Size(max = 2_000) String description,
             @Nullable Long shelfId,
-            @Nullable Coordinates coordinates
+            @Nullable @Valid Coordinates coordinates,
+            @Nullable @Valid Dimensions dimensions
     ) implements NoteDto {
         public CreateRequest {
             description = description == null || description.isBlank() ? "Empty note" : description;
             coordinates = coordinates == null ? Coordinates.zero() : coordinates;
+            dimensions = dimensions == null ? Dimensions.defaultValue(ElementType.NOTE) : dimensions;
         }
     }
 
     record UpdateRequest(
             @Nullable @Size(max = 2_000) String description,
             @Nullable Long shelfId,
-            @Nullable Coordinates coordinates
+            @Nullable @Valid Coordinates coordinates,
+            @Nullable @Valid Dimensions dimensions
     ) implements NoteDto {
         public UpdateRequest {
             if (description != null) {

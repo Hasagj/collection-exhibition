@@ -2,6 +2,8 @@ package net.hasagj.backend.services;
 
 import net.hasagj.backend.dto.ShelfDto;
 import net.hasagj.backend.exceptions.collection.CollectionNotFoundException;
+import net.hasagj.backend.exceptions.placement.BadElementMovingException;
+import net.hasagj.backend.exceptions.placement.BadElementResizingException;
 import net.hasagj.backend.exceptions.shelf.RootShelfDeletionException;
 import net.hasagj.backend.exceptions.shelf.RootShelfUpdateException;
 import net.hasagj.backend.exceptions.shelf.ShelfNotFoundException;
@@ -38,12 +40,27 @@ public class ShelfService {
                 () -> new CollectionNotFoundException(collectionId));
         Shelf parentShelf = createRequest.shelfId() == null ?
                collection.getRootShelf() : this.find(createRequest.shelfId(), collectionId);
+
+        if (!parentShelf.isRoot()
+                && createRequest.dimensions() != null
+                && createRequest.coordinates() != null) {
+            if (createRequest.dimensions().isWiderThan(parentShelf.getPlacement().getDimensions())
+                    || createRequest.dimensions().isHigherThan(parentShelf.getPlacement().getDimensions())) {
+                throw new BadElementResizingException(createRequest.dimensions());
+            }
+            if (createRequest.dimensions().width() + createRequest.coordinates().x() > parentShelf.getPlacement().getDimensions().width()
+                    || createRequest.dimensions().height() + createRequest.coordinates().y() > parentShelf.getPlacement().getDimensions().height()) {
+                throw new BadElementMovingException(createRequest.coordinates(), parentShelf.getPlacement().getDimensions());
+            }
+        }
+
         Shelf shelf = new Shelf(
                 createRequest.name(),
                 createRequest.description(),
                 collection,
                 parentShelf,
-                createRequest.coordinates()
+                createRequest.coordinates(),
+                createRequest.dimensions()
         );
         return ShelfDto.Response.from(shelfRepository.save(shelf));
     }
@@ -69,7 +86,7 @@ public class ShelfService {
         if (updateRequest.description() != null) {
             shelf.setDescription(updateRequest.description().isEmpty() ? null : updateRequest.description());
         }
-        elementPlacementService.update(shelf, parentShelf, updateRequest.coordinates());
+        elementPlacementService.update(shelf, parentShelf, updateRequest.coordinates(), updateRequest.dimensions());
         return ShelfDto.Response.from(shelf);
     }
 

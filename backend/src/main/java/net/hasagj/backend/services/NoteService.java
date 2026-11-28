@@ -6,6 +6,8 @@ import net.hasagj.backend.exceptions.collection.CollectionNotFoundException;
 import net.hasagj.backend.exceptions.element.ElementNotFoundException;
 import net.hasagj.backend.exceptions.note.InvalidNoteTargetException;
 import net.hasagj.backend.exceptions.note.NoteNotFoundException;
+import net.hasagj.backend.exceptions.placement.BadElementMovingException;
+import net.hasagj.backend.exceptions.placement.BadElementResizingException;
 import net.hasagj.backend.exceptions.shelf.ShelfNotFoundException;
 import net.hasagj.backend.models.*;
 import net.hasagj.backend.repositories.CollectionRepository;
@@ -52,11 +54,26 @@ public class NoteService {
                 collectionId
         ).orElseThrow(() ->
                 new ShelfNotFoundException(createRequest.shelfId(), collectionId));
+
+        if (!shelf.isRoot()
+                && createRequest.dimensions() != null
+                && createRequest.coordinates() != null) {
+            if (createRequest.dimensions().isWiderThan(shelf.getPlacement().getDimensions())
+                    || createRequest.dimensions().isHigherThan(shelf.getPlacement().getDimensions())) {
+                throw new BadElementResizingException(createRequest.dimensions());
+            }
+            if (createRequest.dimensions().width() + createRequest.coordinates().x() > shelf.getPlacement().getDimensions().width()
+                    || createRequest.dimensions().height() + createRequest.coordinates().y() > shelf.getPlacement().getDimensions().height()) {
+                throw new BadElementMovingException(createRequest.coordinates(), shelf.getPlacement().getDimensions());
+            }
+        }
+
         Note note = new Note(
                 createRequest.description(),
                 collection,
                 shelf,
-                createRequest.coordinates()
+                createRequest.coordinates(),
+                createRequest.dimensions()
         );
         return NoteDto.Response.from(noteRepository.save(note));
     }
@@ -80,7 +97,7 @@ public class NoteService {
         if (updateRequest.description() != null) {
             note.setDescription(updateRequest.description().isEmpty() ? null : updateRequest.description());
         }
-        elementPlacementService.update(note, shelf, updateRequest.coordinates());
+        elementPlacementService.update(note, shelf, updateRequest.coordinates(), updateRequest.dimensions());
         return NoteDto.Response.from(note);
     }
 
@@ -98,14 +115,7 @@ public class NoteService {
         Element element = elementRepository.findByIdAndCollectionId(elementId, collectionId).orElseThrow(() ->
                 new ElementNotFoundException(elementId, collectionId));
         if (!note.addElement(element)) throw new InvalidNoteTargetException(id, elementId);
-        return new ElementResponse(
-                elementId,
-                element.getName(),
-                element.getDescription(),
-                element instanceof HibernateProxy proxy ?
-                        proxy.getHibernateLazyInitializer().getPersistentClass().getSimpleName()
-                        : element.getClass().getSimpleName(),
-                collectionId);
+        return ElementResponse.from(element);
     }
 
     @Transactional
@@ -115,14 +125,7 @@ public class NoteService {
                 elementNote.getId().equals(elementId)).findFirst().orElseThrow(() ->
                 new ElementNotFoundException(elementId, collectionId));
         note.removeElement(element);
-        return new ElementResponse(
-                elementId,
-                element.getName(),
-                element.getDescription(),
-                element instanceof HibernateProxy proxy ?
-                        proxy.getHibernateLazyInitializer().getPersistentClass().getSimpleName()
-                        : element.getClass().getSimpleName(),
-                collectionId);
+        return ElementResponse.from(element);
     }
 
     private Note find(Long id, Long collectionId) {

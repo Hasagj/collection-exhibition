@@ -11,6 +11,8 @@ import net.hasagj.backend.exceptions.group.GroupNotFoundException;
 import net.hasagj.backend.exceptions.photo.PhotoAddingException;
 import net.hasagj.backend.exceptions.photo.PhotoBadPathException;
 import net.hasagj.backend.exceptions.photo.PhotoNotFoundException;
+import net.hasagj.backend.exceptions.placement.BadElementMovingException;
+import net.hasagj.backend.exceptions.placement.BadElementResizingException;
 import net.hasagj.backend.exceptions.shelf.ShelfNotFoundException;
 import net.hasagj.backend.models.*;
 import net.hasagj.backend.repositories.*;
@@ -55,12 +57,27 @@ public class GroupService {
                 createRequest.shelfId(),
                 collectionId
         ).orElseThrow(() -> new ShelfNotFoundException(createRequest.shelfId(), collectionId));
+
+        if (!shelf.isRoot()
+                && createRequest.dimensions() != null
+                && createRequest.coordinates() != null) {
+            if (createRequest.dimensions().isWiderThan(shelf.getPlacement().getDimensions())
+                    || createRequest.dimensions().isHigherThan(shelf.getPlacement().getDimensions())) {
+                throw new BadElementResizingException(createRequest.dimensions());
+            }
+            if (createRequest.dimensions().width() + createRequest.coordinates().x() > shelf.getPlacement().getDimensions().width()
+                    || createRequest.dimensions().height() + createRequest.coordinates().y() > shelf.getPlacement().getDimensions().height()) {
+                throw new BadElementMovingException(createRequest.coordinates(), shelf.getPlacement().getDimensions());
+            }
+        }
+
         Group group = new Group(
                 createRequest.name(),
                 createRequest.description(),
                 collection,
                 shelf,
-                createRequest.coordinates()
+                createRequest.coordinates(),
+                createRequest.dimensions()
         );
         return GroupDto.Response.from(groupRepository.save(group));
     }
@@ -85,7 +102,7 @@ public class GroupService {
         if (updateRequest.description() != null) {
             group.setDescription(updateRequest.description().isEmpty() ? null : updateRequest.description());
         }
-        elementPlacementService.update(group, shelf, updateRequest.coordinates());
+        elementPlacementService.update(group, shelf, updateRequest.coordinates(), updateRequest.dimensions());
         return GroupDto.Response.from(group);
     }
 

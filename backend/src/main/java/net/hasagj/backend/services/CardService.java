@@ -8,6 +8,8 @@ import net.hasagj.backend.exceptions.photo.PhotoBadPathException;
 import net.hasagj.backend.exceptions.photo.PhotoBadPositionException;
 import net.hasagj.backend.exceptions.collection.CollectionNotFoundException;
 import net.hasagj.backend.exceptions.photo.PhotoNotFoundException;
+import net.hasagj.backend.exceptions.placement.BadElementMovingException;
+import net.hasagj.backend.exceptions.placement.BadElementResizingException;
 import net.hasagj.backend.exceptions.shelf.ShelfNotFoundException;
 import net.hasagj.backend.models.Card;
 import net.hasagj.backend.models.Collection;
@@ -53,12 +55,27 @@ public class CardService {
                 collectionId
         ).orElseThrow(() ->
                 new ShelfNotFoundException(createRequest.shelfId(), collectionId));
+
+        if (!shelf.isRoot()
+                && createRequest.dimensions() != null
+                && createRequest.coordinates() != null) {
+            if (createRequest.dimensions().isWiderThan(shelf.getPlacement().getDimensions())
+                    || createRequest.dimensions().isHigherThan(shelf.getPlacement().getDimensions())) {
+                throw new BadElementResizingException(createRequest.dimensions());
+            }
+            if (createRequest.dimensions().width() + createRequest.coordinates().x() > shelf.getPlacement().getDimensions().width()
+                    || createRequest.dimensions().height() + createRequest.coordinates().y() > shelf.getPlacement().getDimensions().height()) {
+                throw new BadElementMovingException(createRequest.coordinates(), shelf.getPlacement().getDimensions());
+            }
+        }
+
         Card card = new Card(
                 createRequest.name(),
                 createRequest.description(),
                 collection,
                 shelf,
-                createRequest.coordinates()
+                createRequest.coordinates(),
+                createRequest.dimensions()
         );
         return CardDto.Response.from(cardRepository.save(card));
     }
@@ -85,7 +102,7 @@ public class CardService {
         if (updateRequest.description() != null) {
             card.setDescription(updateRequest.description().isEmpty() ? null : updateRequest.description());
         }
-        elementPlacementService.update(card, shelf, updateRequest.coordinates());
+        elementPlacementService.update(card, shelf, updateRequest.coordinates(), updateRequest.dimensions());
         return CardDto.Response.from(card);
     }
 

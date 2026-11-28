@@ -2,6 +2,8 @@ package net.hasagj.backend.models;
 
 import jakarta.persistence.*;
 import net.hasagj.backend.util.Coordinates;
+import net.hasagj.backend.util.Dimensions;
+import net.hasagj.backend.util.ElementType;
 import org.hibernate.proxy.HibernateProxy;
 
 import java.util.Objects;
@@ -24,15 +26,17 @@ public abstract class Element {
 
     protected Element() {}
 
-    public Element(String name, String description, Collection collection, Shelf shelf, Coordinates coordinates) {
+    public Element(String name, String description, Collection collection, Shelf shelf, Coordinates coordinates, Dimensions dimensions) {
         this.name = name;
         this.description = description;
         this.collection = collection;
-        this.placement = new ElementPlacement(this, shelf, coordinates);
+        this.placement = new ElementPlacement(this, shelf, coordinates, dimensions);
         shelf.addPlacement(placement);
     }
 
     public Long getId() { return this.id; }
+
+    public abstract ElementType getType();
 
     public String getName() { return this.name; }
     public void setName(String name) { this.name = name; }

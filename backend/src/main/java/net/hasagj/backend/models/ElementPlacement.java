@@ -2,6 +2,7 @@ package net.hasagj.backend.models;
 
 import jakarta.persistence.*;
 import net.hasagj.backend.util.Coordinates;
+import net.hasagj.backend.util.Dimensions;
 import org.hibernate.proxy.HibernateProxy;
 
 import java.util.Objects;
@@ -21,12 +22,16 @@ public class ElementPlacement {
     @Embedded
     private Coordinates coordinates;
 
+    @Embedded
+    private Dimensions dimensions;
+
     protected ElementPlacement() {}
 
-    protected ElementPlacement(Element element, Shelf shelf, Coordinates coordinates) {
+    protected ElementPlacement(Element element, Shelf shelf, Coordinates coordinates, Dimensions dimensions) {
         this.element = element;
-        this.coordinates = coordinates;
         this.shelf = shelf;
+        this.coordinates = coordinates;
+        this.dimensions = dimensions;
     }
 
     public Long getId() { return this.id; }
@@ -39,6 +44,9 @@ public class ElementPlacement {
 
     public Coordinates getCoordinates() { return this.coordinates; }
     public void setCoordinates(Coordinates coordinates) { this.coordinates = coordinates; }
+
+    public Dimensions getDimensions() { return this.dimensions; }
+    public void setDimensions(Dimensions dimensions) { this.dimensions = dimensions; }
 
     @Override
     public final boolean equals(Object o) {
