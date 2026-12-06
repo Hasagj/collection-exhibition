@@ -48,7 +48,7 @@ public abstract class Element {
     protected void setCollection(Collection collection) { this.collection = collection; }
 
     public ElementPlacement getPlacement() { return this.placement; }
-    public void setPlacement(ElementPlacement placement) {
+    void setPlacement(ElementPlacement placement) {
         this.placement = placement;
         placement.setElement(this);
     }

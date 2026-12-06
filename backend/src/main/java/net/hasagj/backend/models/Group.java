@@ -28,14 +28,19 @@ public class Group extends Element {
     public ElementType getType() { return ElementType.GROUP; }
 
     public Photo getPhoto() { return this.photo; }
-    public void setPhoto(Photo photo) {
-        if (photo == null && this.photo != null) {
+    public void addPhoto(Photo photo) {
+        if (this.photo != null) {
             this.photo.setGroup(null);
-            this.photo = null;
-            return;
         }
         this.photo = photo;
         photo.setGroup(this);
+    }
+
+    public boolean removePhoto() {
+        if (this.photo == null) return false;
+        this.photo.setGroup(null);
+        this.photo = null;
+        return true;
     }
 
     public List<Card> getCards() { return new ArrayList<>(this.cards); }

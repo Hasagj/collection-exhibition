@@ -32,6 +32,7 @@ public class Shelf extends Element {
         root.setName("Root");
         root.setDescription("This is the root shelf");
         root.setCollection(collection);
+        collection.setRootShelf(root);
         return root;
     }
 
@@ -40,6 +41,9 @@ public class Shelf extends Element {
     }
 
     public List<ElementPlacement> getInnerPlacements() { return new ArrayList<>(this.innerPlacements); }
+
+    public boolean hasPlacement(ElementPlacement placement) { return this.getInnerPlacements().contains(placement); }
+
     public ElementPlacement getInnerPlacement(int index) {
         return index < 0 || this.innerPlacements.size() <= index
                 ? null
@@ -49,14 +53,11 @@ public class Shelf extends Element {
         this.innerPlacements.add(placement);
         placement.setShelf(this);
     }
-    public boolean removePlacement(int index) {
-        if (index < 0 || this.innerPlacements.size() <= index) {
-            return false;
-        } else {
-            this.innerPlacements.get(index).setShelf(null);
-            this.innerPlacements.remove(index);
-            return true;
-        }
+    public boolean removePlacement(ElementPlacement placement) {
+        if (!this.hasPlacement(placement)) return false;
+        placement.setShelf(null);
+        this.innerPlacements.remove(placement);
+        return true;
     }
 
 }

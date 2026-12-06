@@ -22,8 +22,7 @@ public class CollectionService {
     @Transactional
     public CollectionDto.Response create(CollectionDto.CreateRequest createRequest) {
         Collection collection = new Collection(createRequest.name(), createRequest.description());
-        Shelf rootShelf = Shelf.createRoot(collection);
-        collection.setRootShelf(rootShelf);
+        Shelf.createRoot(collection);
         return CollectionDto.Response.from(repository.save(collection));
     }
 

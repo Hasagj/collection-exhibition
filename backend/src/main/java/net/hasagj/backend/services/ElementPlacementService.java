@@ -114,7 +114,7 @@ public class ElementPlacementService {
             }
         }
 
-        currentShelf.removePlacement(currentShelf.getInnerPlacements().indexOf(placement));
+        currentShelf.removePlacement(placement);
         placement.setCoordinates(Coordinates.zero());
         newShelf.addPlacement(placement);
     }

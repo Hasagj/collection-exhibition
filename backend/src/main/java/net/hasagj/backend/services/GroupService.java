@@ -121,8 +121,7 @@ public class GroupService {
         Photo photo =
                 photoRepository.findByPathAndCollectionId(path, collectionId).orElse(new Photo(path, collection));
         if (photo.getGroup() != null) throw new PhotoAddingException(path, photo.getId());
-        if (group.getPhoto() != null) group.setPhoto(null);
-        group.setPhoto(photo);
+        group.addPhoto(photo);
         return PhotoDto.Response.from(photo);
     }
 
@@ -130,10 +129,9 @@ public class GroupService {
     public PhotoDto.Response removePhoto(Long id, Long collectionId) {
         Group group = groupRepository.findByIdAndCollectionId(id, collectionId).orElseThrow(() ->
                 new GroupNotFoundException(id, collectionId));
-        if (group.getPhoto() == null) throw new PhotoNotFoundException(id);
-        PhotoDto.Response response = PhotoDto.Response.from(group.getPhoto());
-        group.setPhoto(null);
-        return response;
+        Photo photo = group.getPhoto();
+        if (!group.removePhoto()) throw new PhotoNotFoundException(id);
+        return PhotoDto.Response.from(photo);
     }
 
     @Transactional
