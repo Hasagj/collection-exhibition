@@ -52,13 +52,13 @@ public class GroupController {
         return groupService.delete(id, collectionId);
     }
 
-    @PostMapping("/{id}/photos")
+    @PostMapping("/{id}/photos/{photoId}")
     public PhotoDto.Response addPhotoToGroup(
             @PathVariable Long id,
             @PathVariable Long collectionId,
-            @RequestParam String path
+            @PathVariable Long photoId
     ) {
-        return groupService.addPhoto(id, collectionId, path);
+        return groupService.addPhoto(id, collectionId, photoId);
     }
 
     @DeleteMapping("/{id}/photos")

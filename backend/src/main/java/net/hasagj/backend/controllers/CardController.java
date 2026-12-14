@@ -51,34 +51,34 @@ public class CardController {
         return cardService.delete(id, collectionId);
     }
 
-    @PostMapping("/{id}/photos")
+    @PostMapping("/{id}/photos/{photoId}")
     @ResponseStatus(HttpStatus.CREATED)
     public PhotoDto.Response addPhotoToCard(
             @PathVariable Long id,
             @PathVariable Long collectionId,
-            @RequestParam String path,
+            @PathVariable Long photoId,
             @RequestParam(required = false, defaultValue = "0") Integer position
     ) {
-        return cardService.addPhoto(id, collectionId, path, position);
+        return cardService.addPhoto(id, collectionId, photoId, position);
     }
 
-    @PutMapping("/{id}/photos")
+    @PutMapping("/{id}/photos/{photoId}")
     public PhotoDto.Response movePhotoInsideCard(
             @PathVariable Long id,
             @PathVariable Long collectionId,
-            @RequestParam String path,
+            @PathVariable Long photoId,
             @RequestParam(required = false, defaultValue = "0") Integer position
     ) {
-        return cardService.movePhoto(id, collectionId, path, position);
+        return cardService.movePhoto(id, collectionId, photoId, position);
     }
 
-    @DeleteMapping("/{id}/photos")
+    @DeleteMapping("/{id}/photos/{photoId}")
     public PhotoDto.SimpleResponse removePhotoFromCard(
             @PathVariable Long id,
             @PathVariable Long collectionId,
-            @RequestParam String path
+            @PathVariable Long photoId
     ) {
-        return cardService.removePhoto(id, collectionId, path);
+        return cardService.removePhoto(id, collectionId, photoId);
     }
 
 

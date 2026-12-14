@@ -114,38 +114,35 @@ public class CardService {
     }
 
     @Transactional
-    public PhotoDto.Response addPhoto(Long id, Long collectionId, String path, Integer position) {
-        if (path == null) throw new PhotoBadPathException(path);
+    public PhotoDto.Response addPhoto(Long id, Long collectionId, Long photoId, Integer position) {
         if (position == null || position < 0) throw new PhotoBadPositionException(position);
         Card card = this.find(id, collectionId);
-        Collection collection = card.getCollection();
         Photo photo =
-                photoRepository.findByPathAndCollectionId(path, collectionId).orElse(new Photo(path, collection));
-        if (photo.getCard() != null) throw new PhotoAddingException(path, photo.getCard().getId());
+                photoRepository.findByIdAndCollectionId(photoId, collectionId).orElseThrow(() ->
+                       new PhotoNotFoundException(photoId));
+        if (photo.getCard() != null) throw new PhotoAddingException(photoId, photo.getCard().getId());
         position = Math.min(position, card.getPhotos().size());
         if (!card.addPhoto(photo, position)) throw new PhotoBadPositionException(position);
         return PhotoDto.Response.from(photo);
     }
 
     @Transactional
-    public PhotoDto.SimpleResponse removePhoto(Long id, Long collectionId, String path) {
-        if (path == null) throw new PhotoBadPathException(path);
+    public PhotoDto.SimpleResponse removePhoto(Long id, Long collectionId, Long photoId) {
         Card card = this.find(id, collectionId);
         Photo photo = card.getPhotos().stream().filter(cardPhoto ->
-                cardPhoto.getPath().equals(path)).findFirst().orElseThrow(() ->
-                new PhotoNotFoundException(path, id));
+                cardPhoto.getId().equals(photoId)).findFirst().orElseThrow(() ->
+                new PhotoNotFoundException(photoId));
         card.removePhoto(photo);
         return PhotoDto.SimpleResponse.from(photo);
     }
 
     @Transactional
-    public PhotoDto.Response movePhoto(Long id, Long collectionId, String path, Integer position) {
-        if (path == null) throw new PhotoBadPathException(path);
+    public PhotoDto.Response movePhoto(Long id, Long collectionId, Long photoId, Integer position) {
         if (position == null || position < 0) throw new PhotoBadPositionException(position);
         Card card = this.find(id, collectionId);
         Photo photo = card.getPhotos().stream().filter(cardPhoto ->
-                cardPhoto.getPath().equals(path)).findFirst().orElseThrow(() ->
-                new PhotoNotFoundException(path, id));
+                cardPhoto.getId().equals(photoId)).findFirst().orElseThrow(() ->
+                new PhotoNotFoundException(photoId));
         card.removePhoto(photo);
         position = Math.min(position, card.getPhotos().size());
         if (!card.addPhoto(photo, position)) throw new PhotoBadPositionException(position);

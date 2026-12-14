@@ -3,13 +3,10 @@ package net.hasagj.backend.exceptions.photo;
 import net.hasagj.backend.exceptions.ResourceNotFoundException;
 
 public class PhotoNotFoundException extends ResourceNotFoundException {
-    public PhotoNotFoundException(String path) {
-        super("Photo Not Found, path: \"" + path + "\"");
+    public PhotoNotFoundException(Long id) {
+        super("Photo Not Found, ID: \"" + id + "\"");
     }
-    public PhotoNotFoundException(String path, Long elementId) {
-        super("Element (ID: " + elementId + ") do NOT contains photo (Path: " + path + ")");
-    }
-    public PhotoNotFoundException(Long elementId) {
-        super("Element (ID: " + elementId + ") do NOT contains photo");
+    public PhotoNotFoundException() {
+        super("Element do NOT contains any photo");
     }
 }

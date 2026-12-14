@@ -12,13 +12,13 @@ public record Dimensions(
     public static Dimensions defaultValue(ElementType type) {
         switch (type) {
             case SHELF, GROUP -> {
-                return new Dimensions(1280F, 800F);
+                return new Dimensions(720F, 480F);
             }
             case CARD -> {
                 return new Dimensions(200F, 320F);
             }
             case NOTE -> {
-                return new Dimensions(128F, 80F);
+                return new Dimensions(320F, 200F);
             }
             default -> {
                 return new Dimensions(256F, 256F);

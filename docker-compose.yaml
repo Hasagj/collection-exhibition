@@ -6,8 +6,38 @@ services:
    POSTGRES_USER: ${POSTGRES_USER}
    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
   ports:
-   - "55432:5432"
+   - "55417:5432"
   volumes:
    - postgres-data:/var/lib/postgresql
+  healthcheck:
+   test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+   interval: 5s
+   timeout: 5s
+   retries: 10
+ backend:
+  build:
+   context: ./backend
+  image: collection-exhibition-backend:local
+  ports:
+   - "8080:8080"
+  environment:
+   SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB}
+   SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
+   SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
+  volumes:
+   - photo-data:/app/photo-storage
+  depends_on:
+   postgres:
+    condition: service_healthy
+ frontend:
+  build:
+   context: ./frontend
+  image: collection-exhibition-frontend:local
+  ports:
+   - "3000:80"
+  depends_on:
+   - backend
+   
 volumes:
  postgres-data:
+ photo-data:

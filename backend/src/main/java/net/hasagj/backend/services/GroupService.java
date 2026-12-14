@@ -114,13 +114,12 @@ public class GroupService {
     }
 
     @Transactional
-    public PhotoDto.Response addPhoto(Long id, Long collectionId, String path) {
+    public PhotoDto.Response addPhoto(Long id, Long collectionId, Long photoId) {
         Group group = this.find(id, collectionId);
-        Collection collection = group.getCollection();
-        if (path == null) throw new PhotoBadPathException(path);
         Photo photo =
-                photoRepository.findByPathAndCollectionId(path, collectionId).orElse(new Photo(path, collection));
-        if (photo.getGroup() != null) throw new PhotoAddingException(path, photo.getId());
+                photoRepository.findByIdAndCollectionId(photoId, collectionId).orElseThrow(() ->
+                        new PhotoNotFoundException(photoId));
+        if (photo.getGroup() != null) throw new PhotoAddingException(photoId, photo.getId());
         group.addPhoto(photo);
         return PhotoDto.Response.from(photo);
     }

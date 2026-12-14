@@ -13,6 +13,7 @@ public class Collection {
     private Long id;
 
     private String name;
+    @Column(length = 10_000)
     private String description;
 
     @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
