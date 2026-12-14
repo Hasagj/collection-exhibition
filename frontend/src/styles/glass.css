@@ -1,0 +1,16 @@
+/* Aero and DORFic use the same glass geometry with separate palettes. */
+:where(.app-shell[data-theme="aero"], .app-shell[data-theme="dorfic"], .dorf-swatch) {
+  --glass-surface: linear-gradient(135deg, #ffffff42 0 27%, transparent 27%),
+    linear-gradient(160deg, var(--glass-surface-shine), var(--glass-surface-color) 54%, var(--glass-surface-base));
+  --glass-rim: inset 0 0 0 1px #fff9, 0 4px 12px var(--glass-rim-shadow-color);
+
+  --glass-gel: linear-gradient(180deg, #ffffffee, var(--glass-light) 47%, var(--glass-color) 49%, var(--glass-base));
+  --glass-gel-active: linear-gradient(180deg, var(--glass-active-shine), var(--glass-active-light) 47%,
+    var(--glass-active-color) 49%, var(--glass-active-base));
+  --glass-button-shadow: inset 0 0 0 1px #ffffff9c, inset 0 -3px 7px var(--glass-underlight),
+    0 2px 5px var(--glass-button-shadow-color);
+  --glass-gel-size: 100% 116%;
+  --glass-easing: cubic-bezier(.22, 1, .36, 1);
+  --glass-control-transition: background-position 180ms var(--glass-easing), border-color 160ms ease-out,
+    transform 160ms var(--glass-easing);
+}

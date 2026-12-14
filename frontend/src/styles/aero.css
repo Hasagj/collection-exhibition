@@ -1,0 +1,323 @@
+:where(.app-shell[data-theme="aero"]) {
+  --element-frame-inset: 4px;
+  --photo-frame-radius: 10px;
+  --ink: #103449;
+  --secondary: #205069;
+  --muted: #36586a;
+  --line: #579daf;
+  --surface: #f4fcff;
+  --paper: #d5f2f8;
+  --accent: #006783;
+  --selected: #b7efe0;
+  --hover: #d8f8ff;
+  --radius: 12px;
+  --aero-water: url('./aero-water.webp');
+  --glass-light: #d7faffbf;
+  --glass-color: #69d8ebbd;
+  --glass-base: #b5f6f9e6;
+  --glass-active-shine: #fafff0;
+  --glass-active-light: #d4f6b9;
+  --glass-active-color: #83d884;
+  --glass-active-base: #baf39b;
+  --glass-surface-shine: #faffffc4;
+  --glass-surface-color: #d7faff80;
+  --glass-surface-base: #a8e7f3ad;
+  --glass-underlight: #e7ffff8c;
+  --glass-button-shadow-color: #08698634;
+  --glass-rim-shadow-color: #12476529;
+  color: var(--ink);
+  font-family: 'Segoe UI', 'Open Sans', system-ui, sans-serif;
+  background: var(--paper);
+}
+
+.app-shell[data-theme="aero"] :is(.topbar, .board-foot) {
+  background: linear-gradient(180deg, #fbffff, #e3faff 46%, #b9ebf4 48%, #d8f8fc);
+  border-color: var(--line);
+  box-shadow: inset 0 1px #fff;
+}
+
+.app-shell[data-theme="aero"] :is(.topbar h1, .element-title) {
+  font-weight: 600;
+  text-shadow: 0 1px #fff9;
+}
+
+.app-shell[data-theme="aero"] .board-foot { align-items: center; }
+
+.app-shell[data-theme="aero"] :is(.app-main, .canvas-scroll) {
+  background: var(--paper) var(--aero-water) center / cover no-repeat;
+}
+
+.app-shell[data-theme="aero"] .canvas {
+  background: radial-gradient(circle at 1px 1px, #17617843 1px, transparent 1.5px) 0 0 / 24px 24px;
+}
+
+.app-shell[data-theme="aero"] .canvas-empty {
+  display: inline-block;
+  margin: 16px;
+  padding: 8px 12px;
+  background: #f7ffffdc;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.app-shell[data-theme="aero"] .profile-screen h2 {
+  padding: 24px 32px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--glass-surface);
+  box-shadow: var(--glass-rim);
+  backdrop-filter: blur(12px);
+  text-shadow: 0 1px #fff;
+}
+
+.app-shell[data-theme="aero"] .side-panel,
+.app-shell[data-theme="aero"] .confirm-dialog {
+  border-color: var(--line);
+  background: var(--glass-surface);
+  box-shadow: var(--glass-rim);
+  backdrop-filter: blur(16px);
+}
+
+/* Put the water under the docked panel even when it has its own grid column. */
+.app-shell[data-theme="aero"] .collection-panel {
+  background: var(--glass-surface), #d8faff58 var(--aero-water) right center / auto 130%;
+  background-blend-mode: normal, screen;
+}
+
+.app-shell[data-theme="aero"] :is(.user-panel-head, .panel-head, .preferences-heading) {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--glass-surface);
+  box-shadow: var(--glass-rim);
+}
+
+.app-shell[data-theme="aero"] .user-navigation { gap: 8px; }
+
+.app-shell[data-theme="aero"] :is(.user-nav-row, .menu-row) {
+  min-height: 40px;
+  gap: 8px;
+  padding: 8px 12px;
+}
+
+.app-shell[data-theme="aero"] :is(.menu-section, .panel, .relations, .theme-submenu) {
+  border-color: #44889b83;
+}
+
+.app-shell[data-theme="aero"] :is(
+  button:not(.panel-scrim, .element-content, .resize-handle),
+  summary.user-nav-row,
+  summary.menu-row
+) {
+  background: var(--glass-gel);
+  background-size: var(--glass-gel-size);
+  background-position: center top;
+  border: 1px solid #3c8eaa;
+  border-radius: var(--radius);
+  box-shadow: var(--glass-button-shadow);
+  transition: var(--glass-control-transition);
+}
+
+.app-shell[data-theme="aero"] :is(
+  button:not(.panel-scrim, .element-content, .resize-handle, :disabled),
+  summary.user-nav-row,
+  summary.menu-row
+):hover {
+  background-position: center bottom;
+  border-color: #006783;
+}
+
+.app-shell[data-theme="aero"] :is(
+  button:not(.panel-scrim, .element-content, .resize-handle, :disabled),
+  summary.user-nav-row,
+  summary.menu-row
+):active { transform: translateY(1px); }
+
+.app-shell[data-theme="aero"] :is(
+  .primary,
+  [aria-current].user-nav-row,
+  [aria-current].collections-select,
+  .icon-button[aria-expanded="true"],
+  details[open] > summary.user-nav-row,
+  details[open] > summary.menu-row
+) {
+  color: #173c29;
+  border-color: #458957;
+  background-image: var(--glass-gel-active);
+  background-color: #efffe9;
+}
+
+.app-shell[data-theme="aero"] .primary { font-weight: 600; }
+.app-shell[data-theme="aero"] .danger { color: #842d22; }
+
+.app-shell[data-theme="aero"] :is(button.icon-button, .board-zoom button) {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.app-shell[data-theme="aero"] .board-zoom button { font-size: 19px; }
+
+.app-shell[data-theme="aero"] :is(.user-nav-row, .menu-row) > svg:first-child {
+  width: 24px;
+  height: 24px;
+  padding: 3px;
+  color: #07516d;
+  border: 1px solid #1c749881;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 23%, #fff 4%, #c9f8ff 34%, #5fcce5 73%, #40a0bf);
+  box-shadow: inset 0 0 0 1px #ffffff80;
+}
+
+.app-shell[data-theme="aero"] :is(.collections-row, .collection-form, .item-list li) {
+  border: 1px solid #6da9b9;
+  border-radius: 16px;
+  background: #f8feffe6;
+  box-shadow: inset 0 0 0 1px #fff9;
+}
+
+.app-shell[data-theme="aero"] .collections-row { gap: 8px; padding: 4px; margin-block: 8px; }
+.app-shell[data-theme="aero"] .collection-form { padding: 16px; }
+.app-shell[data-theme="aero"] .preferences-heading { margin-bottom: 16px; }
+.app-shell[data-theme="aero"] .current-label { color: inherit; }
+
+.app-shell[data-theme="aero"] :is(input, textarea, select) {
+  background: #fbfffff2;
+  border-color: #679bab;
+  box-shadow: inset 0 2px 4px #23657620;
+}
+
+.app-shell[data-theme="aero"] .confirm-dialog { background: var(--glass-surface), #f2fcfcd9; }
+.app-shell[data-theme="aero"] .confirm-dialog::backdrop { background: #0f3c5263; }
+
+.app-shell[data-theme="aero"] .element {
+  background: transparent;
+  border-color: #316f90;
+  border-radius: 16px;
+  box-shadow: var(--glass-rim);
+}
+
+/* Keep the glass behind the contents and leave resize handles outside the glass. */
+.app-shell[data-theme="aero"] .element::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--glass-surface);
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+.app-shell[data-theme="aero"] .element.shelves::before {
+  background: radial-gradient(circle at 1px 1px, #17617835 1px, transparent 1.5px) 0 0 / 24px 24px,
+    linear-gradient(155deg, #f0fffbbd, #9be8d594);
+}
+
+.app-shell[data-theme="aero"] .element.notes::before {
+  background: linear-gradient(155deg, #fffde7e6, #faeabcbf);
+}
+
+.app-shell[data-theme="aero"] .element-top {
+  position: relative;
+  z-index: 0;
+  min-height: 40px;
+  margin: -1px -2px 0;
+  color: var(--ink);
+  border: 1px solid #3b80a0;
+  border-radius: 16px 16px 8px 8px;
+  background: var(--glass-gel);
+  background-size: var(--glass-gel-size);
+  box-shadow: var(--glass-button-shadow);
+  transition: background-position 180ms var(--glass-easing);
+}
+
+.app-shell[data-theme="aero"] .element-top:hover { background-position: center bottom; }
+.app-shell[data-theme="aero"] .element.selected > .element-top { background-image: var(--glass-gel-active); }
+
+.app-shell[data-theme="aero"] .element-content {
+  width: auto;
+  margin: 4px var(--element-frame-inset);
+  color: var(--ink);
+  border: 1px solid #76aabb;
+  border-radius: 10px;
+  background: #f5fdffde;
+}
+
+.app-shell[data-theme="aero"] .notes > .element-content { background: #fffcdfd9; border-color: #b3a263; }
+.app-shell[data-theme="aero"] .element-photo-frame {
+  border-color: #76aabb;
+  background: var(--glass-surface);
+  box-shadow: var(--glass-rim);
+}
+.app-shell[data-theme="aero"] .description-ellipsis { color: #103449; background: linear-gradient(90deg, #d7faff00, #c7f1f5 48%); }
+
+.app-shell[data-theme="aero"] .element-content:hover:not(:disabled) {
+  border-color: #327a94;
+  background: #f3ffffef;
+}
+
+.app-shell[data-theme="aero"] .resize-handle {
+  border-color: #2a718d;
+  border-radius: 5px;
+  background: var(--glass-gel);
+}
+
+.app-shell[data-theme="aero"] .connection-layer path {
+  stroke: #127182;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.app-shell[data-theme="aero"] .coordinate-readout {
+  color: #f7ffff;
+  border-color: #7cd2e5;
+  background: #104863ed;
+  box-shadow: inset 0 0 0 1px #ffffff38;
+}
+
+.app-shell[data-theme="aero"] .aero-ripple {
+  position: absolute;
+  z-index: 10;
+  width: 120px;
+  height: 120px;
+  border: 2px solid #f4ffffe6;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #146c89a6, inset 0 0 0 1px #146c8959;
+  pointer-events: none;
+  animation: aero-ripple 650ms var(--glass-easing) both;
+}
+
+.app-shell[data-theme="aero"] .aero-ripple::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #f4ffffc9;
+  border-radius: inherit;
+}
+
+@keyframes aero-ripple {
+  from { transform: translate(-50%, -50%) scale(.08); opacity: 1; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .app-shell[data-theme="aero"] :is(.user-panel, .collection-panel, details[open] > .theme-submenu,
+    details[open] > .menu-list) {
+    animation: aero-rise 200ms var(--glass-easing) both;
+  }
+}
+
+@keyframes aero-rise {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell[data-theme="aero"] :is(button, summary, .theme-chevron, .element-top, .element) { transition: none; }
+  .app-shell[data-theme="aero"] .aero-ripple { animation: none; display: none; }
+}

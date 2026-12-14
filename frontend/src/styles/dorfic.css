@@ -1,0 +1,337 @@
+.app-shell[data-theme="dorfic"] {
+  --element-frame-inset: 6px;
+  --photo-frame-radius: 12px;
+  --ink: #20242a;
+  --secondary: #424952;
+  --muted: #646c75;
+  --surface: #ffffff;
+  --paper: #f3f4f6;
+  --hover: #ffbb80;
+  --line: #c5cbd1;
+  --accent: #a63a00;
+  --selected: #ff9650;
+  --radius: 12px;
+  color: var(--ink);
+  background: #e7eaed;
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+}
+.app-shell[data-theme="dorfic"] .topbar,
+.app-shell[data-theme="dorfic"] .board-foot {
+  background: linear-gradient(180deg, #fff 0%, #fff 38%, #f1f3f5 74%, #dfe3e7 100%);
+  border-color: #b4bbc2;
+  box-shadow: inset 0 1px #fff, inset 0 -1px #a6afb855, 0 2px 8px #3c485516;
+}
+.app-shell[data-theme="dorfic"] .topbar h1 { color: #252a30; text-shadow: 0 1px #fff; }
+.app-shell[data-theme="dorfic"] .canvas-scroll { background: #e3e7ea; }
+.app-shell[data-theme="dorfic"] .canvas {
+  background-color: #f3f4f6;
+  background-image: radial-gradient(circle at 1px 1px, #69737d35 1px, transparent 1.5px),
+    radial-gradient(ellipse at 14% 10%, #fff9, transparent 38%),
+    linear-gradient(145deg, #f8f9fa, #e7eaed 68%, #f1f3f5);
+  background-size: 22px 22px, auto, auto;
+}
+.app-shell[data-theme="dorfic"] .side-panel,
+.app-shell[data-theme="dorfic"] .preferences-page {
+  background-color: #e7eaed99;
+  background-image: radial-gradient(ellipse at 12% 0%, #ffffffb8 0%, #ffffff70 18%, transparent 48%),
+    linear-gradient(145deg, #fafbfcad 0%, #edf0f28f 46%, #dce1e5a8 100%);
+  backdrop-filter: none;
+}
+.app-shell[data-theme="dorfic"] .side-panel {
+  border-color: #aeb6bd;
+  box-shadow: inset 1px 1px #fff, inset 0 10px 24px #fff8, inset 0 -10px 20px #9ba5af20, 0 8px 24px #26323c24;
+}
+.app-shell[data-theme="dorfic"] .user-panel,
+.app-shell[data-theme="dorfic"] .collection-panel { border-color: #aeb6bd; }
+.app-shell[data-theme="dorfic"] .user-panel-head,
+.app-shell[data-theme="dorfic"] .panel-head {
+  padding: 8px 10px;
+  border: 1px solid #b3bbc2;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fff 0%, #fff 34%, #f0f2f4 70%, #dfe3e6 100%);
+  box-shadow: inset 0 1px #fff, inset 0 -1px 2px #7d899333, 0 2px 6px #37424d1f;
+}
+.app-shell[data-theme="dorfic"] .panel,
+.app-shell[data-theme="dorfic"] .menu-section,
+.app-shell[data-theme="dorfic"] .relations { border-color: #c4cbd1; }
+
+.app-shell[data-theme="dorfic"] .preferences-heading {
+  align-items: center;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  border: 1px solid #adb6be;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fff 0%, #fff 38%, #eef1f3 72%, #d9dfe3 100%);
+  box-shadow: inset 0 1px #fff, inset 0 -1px 2px #68758033, 0 3px 8px #35414b22;
+}
+.app-shell[data-theme="dorfic"] .preferences-heading h2 { text-shadow: 0 1px #fff; }
+.app-shell[data-theme="dorfic"] .collections-row {
+  gap: 8px;
+  margin-block: 8px;
+  padding: 8px;
+  border: 1px solid #b3bbc2;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #fff 0%, #f5f6f7 42%, #dfe3e6 100%);
+  box-shadow: inset 0 1px #fff, inset 0 -1px 2px #66727c30, 0 3px 7px #34404a20;
+}
+.app-shell[data-theme="dorfic"] .collections-select {
+  border-color: transparent;
+  border-radius: 9px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.app-shell[data-theme="dorfic"] .collection-form {
+  padding: 16px;
+  border: 1px solid #b3bbc2;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #fff 0%, #f5f6f7 42%, #dfe3e6 100%);
+  box-shadow: inset 0 1px #fff, 0 3px 8px #34404a20;
+}
+.app-shell[data-theme="dorfic"] .collection-form input,
+.app-shell[data-theme="dorfic"] .collection-form textarea {
+  background: linear-gradient(180deg, #fff, #f7f8f9 72%, #e8ecef);
+}
+
+.app-shell[data-theme="dorfic"] .confirm-dialog {
+  border-color: #b6bec5;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #fff, #f2f4f6 68%, #e1e5e8);
+  box-shadow: inset 0 1px #fff, 0 14px 42px #26323c40;
+}
+.app-shell[data-theme="dorfic"] .confirm-dialog::backdrop { background: #20242a55; }
+
+:where(.app-shell[data-theme="dorfic"], .dorf-swatch) {
+  --glass-light: #ffbe82bf;
+  --glass-color: #ff6500bd;
+  --glass-base: #ff9b46e6;
+  --glass-active-shine: #fff4e5;
+  --glass-active-light: #ffae64;
+  --glass-active-color: #fa5800;
+  --glass-active-base: #ff8f36;
+  --glass-surface-shine: #fff0e2c4;
+  --glass-surface-color: #ffa95780;
+  --glass-surface-base: #ff7100ad;
+  --glass-underlight: #ffdbc08c;
+  --glass-button-shadow-color: #a83c0034;
+  --glass-rim-shadow-color: #84300029;
+}
+
+.dorf-swatch {
+  border-color: #af4208;
+  background: var(--glass-gel);
+  box-shadow: var(--glass-button-shadow);
+}
+
+.app-shell[data-theme="dorfic"] :is(.user-nav-row, .menu-row) {
+  border-radius: 10px;
+}
+
+.app-shell[data-theme="dorfic"] .icon-button {
+  border-color: #abb4bc;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fff 5%, #f4f6f7 52%, #d9dfe3 100%);
+  box-shadow: inset 0 1px #fff, 0 2px 5px #39455024;
+}
+
+.app-shell[data-theme="dorfic"] .board-zoom button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 18px;
+}
+
+.app-shell[data-theme="dorfic"] .avatar {
+  --glass-control-shadow: var(--glass-button-shadow), 0 0 0 5px #ff650038, 0 0 0 9px #ff650018;
+}
+
+.app-shell[data-theme="dorfic"] .collection-state {
+  border-radius: 50%;
+  background: #9ba5ad;
+}
+
+.app-shell[data-theme="dorfic"] .element {
+  color: #252a30;
+  border-color: #9baab4b8;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #ffffffb8 0%, #f8fafb8c 42%, #dce4e899 100%);
+  box-shadow: inset 0 1px #fff, inset 0 8px 18px #fff9, inset 0 -8px 14px #7e8b9624, 0 5px 13px #2d394324;
+  backdrop-filter: none;
+}
+
+.app-shell[data-theme="dorfic"] .element.groups {
+  border-radius: 22px;
+  background: linear-gradient(145deg, #ffffffc2 0%, #f3f6f799 48%, #dce4e8a8 100%);
+  transition: width 180ms var(--glass-easing), height 180ms var(--glass-easing);
+}
+
+.app-shell[data-theme="dorfic"] .element.shelves {
+  background: radial-gradient(#57636f20 1px, transparent 1px) 0 0 / 18px 18px,
+    linear-gradient(145deg, #ffffff9e, #dfe7eb8c), #eef1f3;
+}
+
+.app-shell[data-theme="dorfic"] .element.notes {
+  border-color: #c04508;
+  background: transparent;
+  box-shadow: var(--glass-rim);
+  backdrop-filter: none;
+}
+
+.app-shell[data-theme="dorfic"] .element.notes::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--glass-surface);
+  backdrop-filter: none;
+  pointer-events: none;
+}
+
+.app-shell[data-theme="dorfic"] .element-top {
+  position: relative;
+  z-index: 0;
+  min-height: 40px;
+  margin: -2px -3px 0;
+  border: 1px solid;
+  border-radius: 22px;
+}
+
+.app-shell[data-theme="dorfic"] .element-content {
+  margin: 6px var(--element-frame-inset);
+  width: auto;
+  color: #252a30;
+  border: 1px solid #aebbc3c9;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #ffffffe0 0%, #f5f8f9ad 46%, #e1e7eab5 100%);
+  box-shadow: inset 0 1px #fff, inset 0 -1px 2px #67737d2b, 0 1px 3px #39455018;
+  backdrop-filter: none;
+}
+
+.app-shell[data-theme="dorfic"] .element-photo-frame {
+  border-color: #af4208;
+  background: var(--glass-surface);
+  box-shadow: var(--glass-rim);
+}
+
+.app-shell[data-theme="dorfic"] .photo-pages button {
+  border-color: #af4208;
+  background: var(--glass-gel);
+  box-shadow: var(--glass-button-shadow);
+}
+
+.app-shell[data-theme="dorfic"] .description-ellipsis {
+  color: #54301f;
+  background: linear-gradient(90deg, #f5f8f900, #e1e7eaeF 48%);
+}
+
+.app-shell[data-theme="dorfic"] .element.selected {
+  outline: 2px solid #ff6500;
+  box-shadow: var(--glass-rim);
+}
+
+.app-shell[data-theme="dorfic"] .resize-handle { border-radius: 6px; }
+
+.app-shell[data-theme="dorfic"] .connection-layer path {
+  stroke: #e64b00;
+  stroke-width: 2;
+  stroke-linecap: round;
+  filter: drop-shadow(0 -1px 0 #fff9);
+}
+
+.app-shell[data-theme="dorfic"] .coordinate-readout { border-radius: 8px; }
+
+.app-shell[data-theme="dorfic"] .error {
+  color: #651a0b;
+  border-color: #c04508;
+  background: var(--glass-surface);
+  box-shadow: var(--glass-rim);
+  backdrop-filter: none;
+}
+
+.app-shell[data-theme="dorfic"] .item-list li {
+  border-color: #c2c9cf;
+  border-radius: 12px;
+  background: #ffffff88;
+}
+
+.app-shell[data-theme="dorfic"] :is(
+  .side-panel button,
+  summary.user-nav-row,
+  summary.menu-row,
+  .primary,
+  .avatar,
+  .management-toggle,
+  .board-zoom button,
+  .element-top,
+  .resize-handle,
+  .coordinate-readout,
+  .collections-select[aria-current] .collection-state
+),
+.app-shell[data-theme="dorfic"] :is(.collections-select, .element-content):hover:not(:disabled),
+.app-shell[data-theme="dorfic"] .collections-select[aria-current] {
+  color: #3d1f11;
+  border-color: #af4208;
+  background: var(--glass-gel) center top / var(--glass-gel-size);
+  box-shadow: var(--glass-control-shadow, var(--glass-button-shadow));
+  transition: var(--glass-control-transition);
+}
+
+.app-shell[data-theme="dorfic"] :is(
+  .side-panel button:not(:disabled),
+  summary.user-nav-row,
+  summary.menu-row,
+  .primary:not(:disabled),
+  .avatar,
+  .management-toggle,
+  .board-zoom button:not(:disabled),
+  .element-top,
+  .resize-handle
+):hover {
+  border-color: #963300;
+  background-position: center bottom;
+}
+
+.app-shell[data-theme="dorfic"] :is(
+  .side-panel button:not(:disabled),
+  summary.user-nav-row,
+  summary.menu-row,
+  .primary:not(:disabled),
+  .avatar,
+  .management-toggle,
+  .board-zoom button:not(:disabled)
+):active { transform: translateY(1px); }
+
+.app-shell[data-theme="dorfic"] :is(
+  .side-panel button[aria-current],
+  .collections-select[aria-current],
+  .icon-button[aria-expanded="true"],
+  details[open] > summary.user-nav-row,
+  details[open] > summary.menu-row,
+  .element.selected > .element-top,
+  .primary:active:not(:disabled)
+) {
+  background-image: var(--glass-gel-active);
+}
+
+.app-shell[data-theme="dorfic"] :is(button.primary, summary.user-nav-row, summary.menu-row) {
+  border-width: 1px;
+  border-style: solid;
+}
+
+.app-shell[data-theme="dorfic"] .primary { font-weight: 600; }
+
+.app-shell[data-theme="dorfic"] .danger { color: #681d12; }
+.app-shell[data-theme="dorfic"] .current-label { color: inherit; }
+
+.app-shell[data-theme="dorfic"] .collections-select[aria-current] .collection-state {
+  border: 1px solid #af4208;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell[data-theme="dorfic"] :is(button, summary, .element-top, .element) { transition: none; }
+}
